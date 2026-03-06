@@ -1,0 +1,1 @@
+I mostly did the same as in part a, but I added check for entropy > 3 . To do that, I decoded the payload and first checked whether LOVE is in the payload. Then, I checked if the entropy is greater than 3. If either of these conditions holds, I added the souece IP of the packet to the unpersons set.

@@ -1,0 +1,6 @@
+This function exploits a vulnerability in the cipher scheme: the reuse of the secret key.
+Each character of the plaintext at positions i + m * key_length (for m ≥ 0, 0 <= i < key length) is XORed with the same byte of the key - the i-th byte.
+This means we can isolate all characters that were encrypted using the same key byte, and analyze each of these sub-text independently. For each key byte in position i, we treat its corresponding sub-text as if it were encrypted with a single-byte key, and we search for the value of that byte which gives the highest-scoring decryption, using the scoring function from Part C (Since the function from part C is not considering any sequential or grammatical structure in the text, it remains relevant). 
+This approach is more efficient than brute-force, as it only tries key_length * 256 possible keys (But maybe less accurate on short text)
+* If the key becomes too long it may fail to find the original text, since each sub-text becomes too short to analyze properly 
+*If key length is exactly the length of the plaintext or longer, it becomes one time pad- which is a secure scheme, so the function won't work well here (When the key is longer than the text, the function takes into consideration only the first len(plaintext) bytes of the key because the rest bytes don't metter anyway).

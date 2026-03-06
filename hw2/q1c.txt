@@ -1,0 +1,4 @@
+I decided to focus on four groups of characters: the 13 most frequently used lowercase English letters, the 13 least frequently used lowercase English letters (base on : https://en.wikipedia.org/wiki/Letter_frequency), spaces, and uppercase English letters. I then counted the occurrences of each group in the plaintext.
+These four groups contribute to the final score with different weights. Since the most frequent lowercase letters and spaces are the most commonly used characters in English (again based on the Wikipedia link), I assigned them a higher weight of 1.
+The remaining two groups were assigned a weight of 0.5, as these characters are less common than those in the first two groups.
+Any other character contributes nothing to the score, as such characters are rarely used in English text (Assumption : punctuation mark are negligible).

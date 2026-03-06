@@ -1,0 +1,3 @@
+The firewall is statefull, as it keeps track of all source IPs that have sent SYN packets. In particular, blocked list stores any IP that sends more than 15 SYN packets within 60 seconds. An attecker can exploit this, and use IP spoofing- that is, sending at least 15 SYN packets from many different fake IPs. As a result, the blocked list will grow continously, making the server unresponsive for valid requests - DoS attack.
+
+* Attecker can also exploit the ips dictionary by sending up to 15 SYN packets from each spoofed IP, causing the dictionary to grow.

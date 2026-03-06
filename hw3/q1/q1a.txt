@@ -1,0 +1,7 @@
+After examining the main function using IDA, I understood that it primarily opens the input file, reads 1024 bytes from it, and passes the resulting buffer to the validate() function. If validate() returns 0, the message is considered valid; otherwise, it is considered invalid. A very important detail is that the buffer passed to fread() is pre-filled with zeros, so the buffer sent to validate() always contains exactly 1024 bytes. If the input file is shorter than that, the remaining bytes are automatically zero-padded.
+After examining the validate() function, I understood that The first byte indicates the number of iterations for the loop, The second byte is a value that will later be compared with the final result from the loop, The loop starts at the third byte of the message, and for each iteration, the current byte is XOR-ed with a byte initially set to 0x51
+Based on this behavior, I wrote a Python function with this logic (when reaching the padded zero bytes the loop terminates early because XOR-ing with zero has no effect).
+
+References:
+Understanding fread(): https://www.tutorialspoint.com/c_standard_library/c_function_fread.htm 
+Understanding rep stos (used for zero-initialized buffer): https://en.wikipedia.org/wiki/Repeat_instruction#:~:text=The%20x86%20ISA%2C%20starting%20with,STOS%2C%20CMPS%2C%20SCAS).

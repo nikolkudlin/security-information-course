@@ -1,0 +1,5 @@
+The modulus in this case is irrelevant: each credit card number has at most 9 digits, which means it fits in at most 
+log(10^9-1)≤30 bits.
+in addition, the public exponent e=3, so raising a credit card number to the power of 3 results in a number that fits in at most 90 bits.
+n is much larger than 90 bits, so it doesn't affect the result - the encription of any valid credit card number will always be less than n. Therefore, we are just extracting the the 3'th root of an integer.
+* However, due to limitations in Python’s floating-point precision, we should round both up and down from the approximate result and check whether either, when raised to the power of 3, matches the original encrypted number.

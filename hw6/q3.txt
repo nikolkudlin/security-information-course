@@ -1,0 +1,9 @@
+I used ida to find auth's address, and GDB to find the original return address of check_password() - main's address
+I used GadgetSearch class to find three instructions (not necessarily consecutive) : 
+POP {0}
+POP {1}
+MOV [{0}] {1}
+After finding two suitable registers I used this instructions to :
+1. Load the address of auth into one register
+2. Load the value 1 into the other register
+3. Move 1 to the location of auth using this registers.

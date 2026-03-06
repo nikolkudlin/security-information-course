@@ -1,0 +1,5 @@
+In generate_syn_packets() we create a list of packets, each packet has the destination IP set to the given IP, and for each port, we create a packet where the destination port is set to the competaible port in the ports list with TCP SYN flag.
+In analyze_scan() we go through the unanswered packets, and match between the destination port of our SYN packet to FILTERED (as we did not receive a response and can deduce that the port is likely bring filtered.
+Then we go through the answered packets and check the TCP flags in the response. If the flag is SYN-ACK then we classify the port as OPEN, and if it is RST-ACK, we classify it as CLOSED.
+It is called a stealth SYN scan because the goal of this method is not to complete the conection (i.e., not to complete the 3-way handshake). As we learned in class, to defend against SYN flooding (DoS attack), servers often don't store state afterreceiving a SYN. (by sending cookie in the seq attribute). Therefore, when we don't complete the connection protocol, the server is less likly to store any information about us- making this technique stealthy.
+

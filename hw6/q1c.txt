@@ -1,0 +1,1 @@
+I applied the same technique as in the previous question, but this time, instead of returning to garbage after system(), I returned to exit(), and added its argument (0x42) above the argument to system(), as required. 

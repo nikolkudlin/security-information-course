@@ -1,0 +1,4 @@
+The number of possible keys is :2**(8*key_length) because each bit has 2 possible values and the number of bits in the key is 8*key_length (since key_length is given in bytes). The function iterates through all possible keys and computes the score for each decrypted result using the scoring function from Part C. Finally, it returns the plaintext corresponding to the key that achieved the highest score.
+* I used Python's built-in to_bytes() function to convert an integer into a byte string of the given length base on explanation here: https://www.quora.com/How-do-you-convert-int-to-byte-in-Python 
+(The choice between big-endian and little-endian doesn't matter in this case, as long as it remains consistent throughout all iterations).
+

@@ -1,0 +1,11 @@
+This function focuses on modifying the first byte, which indicates the number of iterations. We iterate through the message, XOR-ing each byte with the accumulator. In each iteration, we check whether the result of the XOR matches the second byte (the expected value used in validate()). If a match is found, we update the first byte to reflect the correct number of iterations and return the updated message. If we reach the end of the original message, we need to append a new byte to force the correct result. To do this, we compute the XOR of the current xored value with the second byte in order to determine which value must be added (see (*) for a deeper explanation). We then update the first byte to reflect the full length of the message (including the new byte), and append the calculated value.
+
+
+(*) 
+new_byte ^ xored_value = second_byte 
+is equivalent to 
+second_byte ^ xored_value = new_byte  
+(using XOR properties such as commutativity, associativity, x ^ x = 0, and x ^ 0 = x)
+
+(**) 
+It is also possible, upon reaching the end of the message, to simply change the second byte to match the accumulated value so far (while setting the first byte to iterate through the entire message). However, I thought it too similar to my previous implementation, so I chose to add a byte instead.

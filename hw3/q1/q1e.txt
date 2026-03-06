@@ -1,0 +1,3 @@
+Firstly, by looking at IDA’s disassembly, I decided that I should change the line mov eax, 1 ,inside the section responsible for handling invalid messages, to mov eax, 0 so that the program would return 0 instead, without changing the printing message
+From IDA, I noted that this instruction is located at offset 0x6DD, and based on its virtual address (also shown in IDA) I found the ccorresponding hex representation in objdump : b8 01 00 00 00. Since x86 uses little-endian format (as we learned in the recitation), I understood that the 01 at 0x6DE is the first byte of the 32-bit immediate value (1). Therefore, to turn this into mov eax, 0, I needed to change the byte at offset 0x6DE from 01 to 00
+

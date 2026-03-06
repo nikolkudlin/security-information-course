@@ -1,0 +1,4 @@
+We rely on two facts:
+1. The PIN space is relatively small (10,000 options).
+2. The public key is indeed public, so we can encrypt messages ourselves.
+The function iterates through all possible PINs, encrypts each one, and compares the result to the given encrypted_PIN. If a match is found, that is the original PIN we are looking for.

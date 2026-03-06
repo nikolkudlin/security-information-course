@@ -1,0 +1,7 @@
+After examining the q2_atm.py file, I noticed that the verify_server_approval method checkes two things:
+1. That the status code is CODE_APPROVAL (i.e. it equals 1)
+2. That (signature^e) mod n equals the status code (e and n from the public key of RSA_card).
+Since CODE_APPROVAL is 1, for any e>=1 and n>=1 1^e mod n = 1.
+So it is sufficient to return stasus = 1, signeture = 1 in order to successfully forge a signature.
+
+

@@ -1,0 +1,9 @@
+My solution follows the instructions from the assignment: I load the address of puts() into ebp using pop ebp; ret gadget and the address of puts() (found with objdump in PLT section). Then to call puts(), I place its address again on the stack. I use the pop eax; ret gadget to skip 4 bytes, and then I place the argument for puts() - the address of my string. Finally I jump back to the address of puts() (the second one), using pop esp ; ret gadget, follow by the address of this instruction 
+ I found the start of the buffer using GDB on the core file in previous qustion, which allowed me to calculate where to jump, and where is the address of my string. 
+ 
+a. part of the prolojue of puts() involves pushing abp, meaning pushing the address of puts() itself (sinve we loaded it into ebp before the call). In the epilogue, esp is set back to ebp, and then ebp is popped. This ensures that ebp points to the address of puts as intended.
+
+b. Skipping 4 bytes is crucial because, otherwise, we will get stack at the argument of puts() (the string), so we want esp to jump over it.
+
+c. I place my string in the higher addresses, after pop esp gadget and the jump address, because the lower addresses are used by puts(). This ensures that the string remains complete and isn't overwritten.
+

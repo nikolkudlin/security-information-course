@@ -1,0 +1,2 @@
+run.py uses eval(), and directly processes user input without any validation. We exploit this by sending a string that represents a dictionary, where the key is  'username' and its value is an os.system() call to execute our code. Since the 'username' key is the first one accessed in run.py, our command gets executed immediately.
+

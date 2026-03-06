@@ -1,0 +1,6 @@
+I check if the Host header matches the course website using a simillar approach to q1.
+Once a match is detected, I construct a response packet. The relevant parts are the TCP and IP headers (the rest is completed by scapy):
+1. Source IP and source port - set to the request's destination, meaning the server's address
+2. Destination IP and destination port - set to the request's source meaning the client's address. 
+3. we also should handle the seq number and ack number (according to TCP protocol). We should ensure these numbers are consistent with the ongoing connection, so the sequence number is set to the ack number of the request packet and the ack number is set to the request's seq number plus the length of this request.
+As suggested in the assignment, the TCP flags are set to FIN ACK - to prevent the client from accepting any further responses from the real server.

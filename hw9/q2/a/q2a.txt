@@ -1,0 +1,1 @@
+We ensure that the packet has both IP layer and Raw layer. Then we encode the LOVE variable to bytes and search for it in the payload of the Raw layer. If it exists, we add the source IP of this packet to the unpersons set.

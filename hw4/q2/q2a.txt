@@ -1,0 +1,3 @@
+The vulnerability in this program is, once again, the use of strcat(), which does not check the length of the input. Furthermore, the main function does not limit the password length, so our goal is to overwrite the return address with garbage data in order to crash the program. Based on IDA, it appears that the buffer starts at offset -73 from ebp and has a size of 65 bytes. As we learned, the return address (eip) is saved on the stack directly above ebp (old ebp), so I generated a 75 byte password (chosen to be easily recognizable in hex) to ensure that strcat() overwrites the return address (the initial buffer already contains 11 bytes).
+
+

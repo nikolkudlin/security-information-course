@@ -1,0 +1,5 @@
+winston.py :
+ To edit the metadata in the TCP layer, we used Scapy. First, we create a binary string and pad it (with zeros) so its length is divisible by 3. Then we calculate the ack number by dividing the length of the binary string by 3. Finally, we iterate ack times, construct packets, with the specified TCP metadata and send them.
+
+julia.py : 
+We use a dictionary structure where the keys are seq numbers and the values are the reserved bits(stored as 3-bit binary strings). We sniff packets using a filter: only TCP SYN-ACK packet from the specified source port, and with a seq number no greater than the ack number. The dictionary is built via the prn argument, using the packet_check() function - we add a new key-value pair if seq number is not already present. We stop sniffing when the length of the dictionary equals the ack number, meaning  all expected packets have been received. Finally, we concatenate the dictionary values (sorted by the keys - seq numbers) into a single binary string and convert it into a readable English message. 

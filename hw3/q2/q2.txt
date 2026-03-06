@@ -1,0 +1,8 @@
+After finding the two dead zones inside the readfile function, I used the same logic taught in the recitation. I used the first two lines of the large dead zone to jump to the meaningful code located after the big dead zone. Then, I used the small dead zone to jump to the big dead zone. In the large dead zone, I checked whether the prefix of the line is #!. If so, I called the system() syscall, passing the line (excluding the first two characters- #!) as its argument. After the call, I cleaned up the stack as taught in the first recitation, and then jumped to the continuation of the original code, skipping the printf part (before the call, the call itself, and the stack cleanup afterward). If the line didn’t start with this prefix, I jumped back to the original code, right after the small dead zone.
+In the Python part, I used assemble.assemble_file() to convert the .asm files into machine code. I then inserted the result into the appropriate locations using bytearray() and array slicing (The offsets for the start of the large and small dead zones were taken from IDA).
+
+I used IDA to understand how the code works and to locate the dead zones. I also used objdump to identify the absolute addresses for the jumps and for debugging purposes.
+
+References:
+ASCII codes for `#` and `!`: https://www.ascii-code.com/
+

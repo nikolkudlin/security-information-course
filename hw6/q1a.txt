@@ -1,0 +1,2 @@
+We exploit the buff buffer on the stack, which is loaded with the user's base64 encoded password without checking it's length. Using ida I observed that the buffer's offset from ebp is -142, and  after adding the salt, it is approximately -131 bytes from ebp. So to overwrite the return address with the buffer, I used a 156-byte password.
+

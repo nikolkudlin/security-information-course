@@ -1,0 +1,5 @@
+is_packet_to_original_gateway(): packets can go through multiple hops to get to their destination address, using MAC addresses to route them locally. However the original source and destination IP remain unchanged. So to ensure that I didn't send the packet, I check the IP source address is different than mine, and to verify if the current hop destination is intended for the gateway, I check whether the destination MAC address matches the MAC address of the gateway.
+
+create_poison(): I created an ARP reply packet that its destination is the victim, and I claim that the IP address of the gateway is mine, So the victim will update the ARP catce with a match between my MAC address and the gateway IP addresss.
+
+is_stolen_packet(): packets that really aimed at me should have MAC and IP destination addresses set to mine. However, a stolen packet will have my MAC address as the destination, but the IP address destination will be different . So to detect such packets, I check whether the MAC destination is mine, but the IP destination is not.

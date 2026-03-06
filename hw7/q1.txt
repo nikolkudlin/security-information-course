@@ -1,0 +1,2 @@
+I used pidof antivirus as my payload, which should outputs the pids of currently running antivirus processes. Then, I extracted the first pid from the output by decoding the byte string and using split()[0] to get the first number. In q1.py I  used the command string from the assignment with the pid found, and converted it to bytes. 
+
